@@ -1,0 +1,281 @@
+<ion-content class="profile-content" [fullscreen]="true">
+  <div class="profile-wrap">
+    <h1 class="brand">Ride</h1>
+
+        <div class="avatar-row">
+      <div class="avatar">
+        <img *ngIf="avatarPreview" [src]="avatarPreview" alt="Profile photo" />
+      </div>
+
+      <!-- O input de arquivo fica escondido; quem abre é o botão do lápis -->
+      <input
+        #avatarInput
+        class="file-input"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        (change)="onAvatarSelected($event)"
+      />
+      <button
+        class="avatar-edit"
+        type="button"
+        aria-label="Change photo"
+        [disabled]="uploadingAvatar"
+        (click)="avatarInput.click()"
+      >
+        <ion-icon name="pencil"></ion-icon>
+      </button>
+    </div>
+
+    <p class="avatar-status" *ngIf="uploadingAvatar">Uploading photo…</p>
+    <p class="avatar-error" *ngIf="avatarError">{{ avatarError }}</p>
+
+    <h2 class="name">{{ fullName || '…' }}</h2>
+
+    <!-- Driver's Information -->
+    <div class="accordion-card">
+      <button class="accordion-header" type="button" (click)="toggle('driver')">
+        <span>Driver's Information</span>
+        <span class="chevron-btn">
+          <ion-icon [name]="isOpen('driver') ? 'chevron-up' : 'chevron-down'"></ion-icon>
+        </span>
+      </button>
+
+      <div class="accordion-body" *ngIf="isOpen('driver')">
+        <div class="status-row">
+          <span class="status-chip" [ngClass]="'chip-' + (driverStatus || 'none')">{{ driverStatusLabel }}</span>
+        </div>
+        <p class="field-hint" *ngIf="driverStatus === 'pending'">
+          Your application is being reviewed. You'll be notified when it's approved.
+        </p>
+        <p class="field-hint" *ngIf="driverStatus === 'rejected'">
+          Your application was rejected. Review the information below and submit it again.
+        </p>
+
+        <label class="field-label">
+          <input type="text" placeholder="Driver License *" [(ngModel)]="driverLicense" name="driverLicense" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Expiration Date *</span>
+          <input type="date" [(ngModel)]="expirationDate" name="expirationDate" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Issue Date</span>
+          <input type="date" [(ngModel)]="issueDate" name="issueDate" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Driver Description</span>
+          <textarea rows="3" [(ngModel)]="driverDescription" name="driverDescription"></textarea>
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Home Address *</span>
+          <input
+            type="text"
+            placeholder="Street, number, city"
+            [(ngModel)]="homeAddress"
+            name="homeAddress"
+          />
+        </label>
+        <p class="field-hint">You'll receive ride requests starting within 100 km of this address.</p>
+
+        <img class="license-preview" *ngIf="licensePicturePreview" [src]="licensePicturePreview" alt="Driver license" />
+
+        <!-- O input de arquivo fica escondido; quem abre é o botão roxo -->
+        <input
+          #licenseInput
+          class="file-input"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          (change)="onLicensePictureSelected($event)"
+        />
+        <button class="license-btn" type="button" [disabled]="uploadingPicture" (click)="licenseInput.click()">
+          <ion-icon name="cloud-upload-outline"></ion-icon>
+          {{ uploadingPicture ? 'UPLOADING…' : (licensePictureFile ? 'CHANGE LICENSE PICTURE' : 'LICENSE PICTURE *') }}
+        </button>
+
+        <p class="driver-message" *ngIf="driverMessage">{{ driverMessage }}</p>
+        <p class="driver-error" *ngIf="driverError">{{ driverError }}</p>
+
+        <button class="update-btn" type="button" [disabled]="driverSaving" (click)="updateDriverInfo()">
+          {{ driverSaving ? 'SUBMITTING…' : 'SUBMIT APPLICATION' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Vehicle's Information -->
+    <div class="accordion-card">
+      <button class="accordion-header" type="button" (click)="toggle('vehicle')">
+        <span>Vehicle's Information</span>
+        <span class="chevron-btn">
+          <ion-icon [name]="isOpen('vehicle') ? 'chevron-up' : 'chevron-down'"></ion-icon>
+        </span>
+      </button>
+
+      <div class="accordion-body" *ngIf="isOpen('vehicle')">
+        <label class="field-label bordered">
+          <span class="caption">Model *</span>
+          <input type="text" [(ngModel)]="vehicleModel" name="vehicleModel" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Brand *</span>
+          <input type="text" [(ngModel)]="vehicleBrand" name="vehicleBrand" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Year *</span>
+          <input type="text" [(ngModel)]="vehicleYear" name="vehicleYear" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Miles</span>
+          <input type="text" inputmode="numeric" [(ngModel)]="vehicleMiles" name="vehicleMiles" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">Color *</span>
+          <input type="text" [(ngModel)]="vehicleColor" name="vehicleColor" />
+        </label>
+
+        <p class="field-hint">Vehicle details are part of your driver application.</p>
+        <p class="driver-message" *ngIf="driverMessage">{{ driverMessage }}</p>
+        <p class="driver-error" *ngIf="driverError">{{ driverError }}</p>
+
+        <button class="update-btn" type="button" [disabled]="driverSaving" (click)="updateVehicleInfo()">
+          {{ driverSaving ? 'SUBMITTING…' : 'SUBMIT APPLICATION' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Personal Data -->
+    <div class="accordion-card">
+      <button class="accordion-header" type="button" (click)="toggle('personal')">
+        <span>Personal Data</span>
+        <span class="chevron-btn">
+          <ion-icon [name]="isOpen('personal') ? 'chevron-up' : 'chevron-down'"></ion-icon>
+        </span>
+      </button>
+
+      <div class="accordion-body" *ngIf="isOpen('personal')">
+        <label class="field-label bordered">
+          <span class="caption">New Name</span>
+          <input type="text" [(ngModel)]="fullName" name="fullName" />
+        </label>
+
+        <label class="field-label bordered">
+          <span class="caption">email</span>
+          <input type="email" placeholder="cezar&#64;teste.com.br" [(ngModel)]="email" name="email" />
+        </label>
+
+        <label class="field-label">
+          <input type="password" placeholder="New Password" [(ngModel)]="newPassword" name="newPassword" />
+        </label>
+
+        <button class="update-btn" type="button" (click)="updatePersonalData()">UPDATE</button>
+      </div>
+    </div>
+
+    <!-- Payment Information -->
+    <div class="accordion-card">
+      <button class="accordion-header" type="button" (click)="toggle('payment')">
+        <span>Payment Information</span>
+        <span class="chevron-btn">
+          <ion-icon [name]="isOpen('payment') ? 'chevron-up' : 'chevron-down'"></ion-icon>
+        </span>
+      </button>
+
+      <div class="accordion-body" *ngIf="isOpen('payment')">
+        <p class="cards-status" *ngIf="cardsLoading">Loading cards…</p>
+        <p class="cards-error" *ngIf="cardsError && !cardsLoading">{{ cardsError }}</p>
+
+        <div class="card-columns" *ngIf="!cardsLoading && cards.length === 0 && !cardsError">
+          <span>Card number</span>
+          <span>MM / YY</span>
+        </div>
+
+        <div class="card-row" *ngFor="let card of cards">
+          <span class="card-info">{{ card.brand }} •••• {{ card.last4 }}</span>
+          <span class="card-exp">{{ card.expMonth.toString().padStart(2, '0') }}/{{ card.expYear }}</span>
+          <button class="card-remove-btn" type="button" aria-label="Remove card" (click)="removeCard(card)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+
+        <form class="add-card-form" *ngIf="showAddCardForm" (ngSubmit)="addCard()">
+          <p class="add-card-error" *ngIf="addCardError">{{ addCardError }}</p>
+
+          <!-- Campo seguro do Stripe (número, validade e CVC) é montado aqui -->
+          <div #cardElementHost class="stripe-card-element"></div>
+
+          <label class="field-label">
+            <input
+              type="text"
+              placeholder="Cardholder name (optional)"
+              [(ngModel)]="newCardHolderName"
+              name="newCardHolderName"
+            />
+          </label>
+
+          <p class="secure-note">Card details are sent securely to Stripe and never stored by Ride.</p>
+
+          <button class="license-btn" type="submit" [disabled]="addingCard || !cardElementReady">
+            {{ addingCard ? 'Saving…' : 'Save card' }}
+          </button>
+        </form>
+
+        <button class="update-btn" type="button" (click)="toggleAddCardForm()">
+          {{ showAddCardForm ? 'Cancel' : 'Add card' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Bank Account Data -->
+    <div class="accordion-card">
+      <button class="accordion-header" type="button" (click)="toggle('bank')">
+        <span>Bank Account Data</span>
+        <span class="chevron-btn">
+          <ion-icon [name]="isOpen('bank') ? 'chevron-up' : 'chevron-down'"></ion-icon>
+        </span>
+      </button>
+
+      <div class="accordion-body" *ngIf="isOpen('bank')">
+        <p class="cards-status" *ngIf="bankLoading">Loading bank account…</p>
+
+        <label class="field-label">
+          <input
+            type="text"
+            inputmode="numeric"
+            [placeholder]="accountNumberPlaceholder"
+            [(ngModel)]="accountNumber"
+            name="accountNumber"
+          />
+        </label>
+
+        <label class="field-label">
+          <input
+            type="text"
+            inputmode="numeric"
+            placeholder="Routing number (9 digits)"
+            [(ngModel)]="routingNumber"
+            name="routingNumber"
+          />
+        </label>
+
+        <p class="field-hint">This is the account we send your ride earnings to.</p>
+        <p class="field-hint" *ngIf="accountNumberLast4">
+          Type your full account number to change it — we only keep the last 4 digits visible.
+        </p>
+
+        <p class="driver-message" *ngIf="bankMessage">{{ bankMessage }}</p>
+        <p class="driver-error" *ngIf="bankError">{{ bankError }}</p>
+
+        <button class="update-btn" type="button" [disabled]="bankSaving" (click)="updateBankAccount()">
+          {{ bankSaving ? 'SAVING…' : 'UPDATE' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>

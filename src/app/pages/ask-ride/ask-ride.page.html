@@ -1,0 +1,81 @@
+<ion-content class="ask-ride-content" [fullscreen]="true">
+  <ion-buttons class="back-row">
+    <ion-back-button defaultHref="/tabs/home" text="" color="dark"></ion-back-button>
+  </ion-buttons>
+
+  <div class="ask-ride-wrap">
+    <h1 class="title">Ask a Ride</h1>
+
+    <div class="mode-toggle">
+      <button
+        type="button"
+        class="mode-btn"
+        [class.active]="mode === 'person'"
+        (click)="setMode('person')"
+      >Person</button>
+      <button
+        type="button"
+        class="mode-btn"
+        [class.active]="mode === 'package'"
+        (click)="setMode('package')"
+      >Package</button>
+    </div>
+
+    <div class="row pickup-row">
+      <span class="pickup-text">{{ pickupAddress || 'Pickup location' }}</span>
+      <button class="icon-btn" type="button" aria-label="Clear pickup" (click)="clearPickup()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="date-field">
+      <span class="date-label">Date and Time</span>
+      <div class="date-value">{{ dateTime }}</div>
+    </div>
+
+    <div class="row destination-row">
+      <input
+        type="text"
+        class="destination-input"
+        placeholder="Destination"
+        autocomplete="off"
+        [(ngModel)]="destination"
+        name="destination"
+        (ngModelChange)="onDestinationChange()"
+        (keyup.enter)="pickDestination()"
+      />
+      <button
+        class="icon-btn"
+        type="button"
+        aria-label="Search destination"
+        [disabled]="searchingDestination"
+        (click)="pickDestination()"
+      >
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
+    </div>
+
+    <app-place-suggestions
+      [query]="destination"
+      [resolved]="destinationCoords !== null"
+      [bias]="pickupCoords"
+      (selected)="onDestinationSelected($event)"
+    ></app-place-suggestions>
+
+    <p class="destination-error" *ngIf="destinationError">{{ destinationError }}</p>
+
+    <div class="row info-row">
+      <span class="info-label">Distance</span>
+      <span class="info-value">{{ distanceMiles }} miles</span>
+    </div>
+
+    <div class="row info-row">
+      <span class="info-label">Estimate Value</span>
+      <span class="info-value">US$ {{ estimateValue.toFixed(2) }}</span>
+    </div>
+
+    <ion-button expand="block" class="confirm-btn" [disabled]="!canConfirm" (click)="confirm()">
+      Confirm
+    </ion-button>
+  </div>
+</ion-content>

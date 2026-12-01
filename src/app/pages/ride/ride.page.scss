@@ -1,0 +1,242 @@
+.ride-content {
+  --background: #ffffff;
+}
+
+.ride-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+
+  padding: 70px 20px 24px !important;
+}
+.view-toggle {
+  display: flex;
+
+  width: calc(100% - 40px);
+  margin-left: 20px;
+  margin-right: 20px;
+
+  /* Afasta da barra superior do iPhone */
+  margin-top: calc(env(safe-area-inset-top, 0px) + 20px);
+
+  border: 1px solid var(--ride-purple);
+  border-radius: 22px;
+  overflow: hidden;
+
+  position: relative;
+  z-index: 100;
+}
+
+.toggle-btn {
+  flex: 1;
+
+  min-height: 48px;
+
+  border: none;
+  outline: none;
+
+  background: #ffffff;
+  color: var(--ride-purple);
+
+  font-weight: 700;
+  font-size: 13px;
+
+  padding: 12px 10px;
+
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+
+  &.active {
+    background: var(--ride-purple);
+    color: #ffffff;
+  }
+}
+
+.banner-success {
+  background: #e8f5e9;
+  color: #1e5e24;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.action-error {
+  background: #fdecea;
+  color: #b3261e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+
+.list-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 0 6px;
+}
+
+.refresh-btn {
+  border: none;
+  background: transparent;
+  color: var(--ride-purple);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.status-text,
+.info-text {
+  color: #6b6b74;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px 12px;
+  margin: 0;
+}
+
+.error-text {
+  color: #b3261e;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px 12px;
+  margin: 0;
+}
+
+.empty-state {
+  text-align: center;
+  color: #9a9aa2;
+  font-size: 14px;
+  padding: 64px 12px;
+}
+
+.ride-card {
+  background: #ffffff;
+  border: 1px solid #eeecf5;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.ride-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.status-badge {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 4px 10px;
+  background: var(--ride-purple-tint);
+  color: var(--ride-purple);
+
+  &.status-accepted {
+    background: #e8f5e9;
+    color: #1e5e24;
+  }
+
+  &.status-canceled,
+  &.status-payment_failed {
+    background: #f1f1f4;
+    color: #6b6b74;
+  }
+}
+
+.ride-amount {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1c1c1e;
+}
+
+.route {
+  font-size: 14px;
+  color: #1c1c1e;
+  margin: 0 0 4px;
+
+  span {
+    display: inline-block;
+    width: 40px;
+    color: #9a9aa2;
+    font-size: 12px;
+  }
+}
+
+.meta {
+  font-size: 12px;
+  color: #8a8a92;
+  margin: 8px 0 0;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 11px;
+  margin-top: 12px;
+  cursor: pointer;
+
+  &[disabled] {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.primary-btn {
+  border: none;
+  background: var(--ride-purple);
+  color: #ffffff;
+}
+
+.secondary-btn {
+  border: 1px solid #b3261e;
+  background: #ffffff;
+  color: #b3261e;
+}
+
+// ===== Corrida aceita em destaque + botão de chat =====
+// Cole no FINAL do ride.page.scss.
+
+.ride-card.ride-card-active {
+  border: 2px solid #4b3fb5;
+  background: #f4f2fd;
+}
+
+.active-label {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b3fb5;
+}
+
+.chat-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #4b3fb5;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
+}

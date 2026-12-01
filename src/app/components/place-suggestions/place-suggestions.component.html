@@ -1,0 +1,19 @@
+<ul class="suggestions" *ngIf="open" role="listbox">
+  <li
+    *ngFor="let s of suggestions"
+    class="suggestion"
+    role="option"
+    [class.disabled]="selecting"
+    (mousedown)="$event.preventDefault()"
+    (click)="choose(s)"
+  >
+    <ion-icon name="location-outline" class="pin"></ion-icon>
+    <div class="texts">
+      <span class="main">{{ s.mainText }}</span>
+      <span class="secondary" *ngIf="s.secondaryText">{{ s.secondaryText }}</span>
+    </div>
+  </li>
+
+  <li class="message" *ngIf="error">{{ error }}</li>
+  <li class="powered">powered by Google</li>
+</ul>

@@ -1,0 +1,49 @@
+/*
+ * Ride — paleta de marca
+ * Roxo principal (logo/tab bar) + azul de ação (botão Sign In)
+ */
+
+:root {
+  --ion-color-primary: #4b3fbb;
+  --ion-color-primary-rgb: 75, 63, 187;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #42379f;
+  --ion-color-primary-tint: #5d51c3;
+
+  --ion-color-secondary: #1e73d6;
+  --ion-color-secondary-rgb: 30, 115, 214;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #1a65bc;
+  --ion-color-secondary-tint: #3581da;
+
+  --ion-color-light: #f5f4fb;
+  --ion-color-light-rgb: 245, 244, 251;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d8d7dd;
+  --ion-color-light-tint: #f6f6fc;
+
+  --ion-color-medium: #92949c;
+  --ion-color-dark: #222428;
+
+  --ion-background-color: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-item-background: #ffffff;
+
+  --ride-purple: #4b3fbb;
+  --ride-purple-tint: #f2f0fb;
+  --ride-blue: #1e73d6;
+  --ride-gray-border: #d7d7dc;
+  --ride-gray-text: #8a8a92;
+}
+
+.ion-color-secondary {
+  --ion-color-base: var(--ion-color-secondary);
+  --ion-color-base-rgb: var(--ion-color-secondary-rgb);
+  --ion-color-contrast: var(--ion-color-secondary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-secondary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-secondary-shade);
+  --ion-color-tint: var(--ion-color-secondary-tint);
+}

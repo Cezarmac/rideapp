@@ -1,0 +1,74 @@
+<!-- Faixa roxa "Driver": só para quem é motorista aprovado -->
+<ion-header class="ion-no-border" *ngIf="isDriver">
+  <ion-toolbar color="primary">
+    <ion-title>Driver</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content" [fullscreen]="true">
+  <div class="search-row">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search location"
+        [(ngModel)]="searchLocation"
+        name="searchLocation"
+      />
+      <ion-icon
+        *ngIf="searchLocation"
+        name="close-outline"
+        class="clear-icon"
+        (click)="clearSearch()"
+      ></ion-icon>
+    </div>
+    <button class="search-btn" type="button" aria-label="Search">
+      <ion-icon name="search-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="map-container">
+    <div #mapContainer class="map-host"></div>
+
+    <button class="locate-btn" type="button" aria-label="Center on my location" (click)="locateUser()">
+      <ion-icon name="locate-outline"></ion-icon>
+    </button>
+
+    <div class="map-status" *ngIf="locating && !mapLoadError">Locating you…</div>
+    <div class="map-status map-status-error" *ngIf="locationError && !locating && !mapLoadError">
+      {{ locationError }}
+    </div>
+    <div class="map-status map-status-error" *ngIf="mapLoadError">
+      {{ mapLoadError }}
+    </div>
+  </div>
+
+  <div class="action-sheet">
+    <div class="drag-handle"></div>
+
+    <button class="action-card" type="button" (click)="askForRide()">
+      <div class="action-text">
+        <h2>ASK FOR A RIDE</h2>
+        <p>Travel Comfortably and Pay cheap.</p>
+      </div>
+      <span class="action-emoji" aria-hidden="true">🧑‍🦽</span>
+    </button>
+
+     <button
+      class="action-card"
+      type="button"
+      [class.locked]="!isDriver"
+      [attr.aria-disabled]="!isDriver"
+      (click)="giveARide()"
+    >
+      <div class="action-text">
+        <h2>GIVE A RIDE</h2>
+        <p *ngIf="isDriver">Use your car and share</p>
+        <p *ngIf="!isDriver" class="locked-message">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          {{ lockedMessage }}
+        </p>
+      </div>
+      <span class="action-emoji" aria-hidden="true">🚗</span>
+    </button>
+  </div>
+</ion-content>

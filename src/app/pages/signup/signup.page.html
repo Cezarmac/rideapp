@@ -1,0 +1,85 @@
+<ion-content class="signup-content" fullscreen>
+   <button class="back-btn" type="button" aria-label="Back" (click)="goBack()">
+    <ion-icon name="arrow-back-outline"></ion-icon>
+  </button>
+  <div class="signup-wrap">
+    <h2 class="title">Sign up</h2>
+
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <form (ngSubmit)="signUp()">
+      <ion-input
+        class="field"
+        fill="outline"
+        label="First Name"
+        labelPlacement="floating"
+        type="text"
+        [(ngModel)]="firstName"
+        name="firstName"
+        required
+      ></ion-input>
+
+      <ion-input
+        class="field"
+        fill="outline"
+        label="Last Name"
+        labelPlacement="floating"
+        type="text"
+        [(ngModel)]="lastName"
+        name="lastName"
+        required
+      ></ion-input>
+
+      <ion-input
+        class="field"
+        fill="outline"
+        label="Email Address"
+        labelPlacement="floating"
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+      ></ion-input>
+
+      <ion-input
+        class="field"
+        fill="outline"
+        label="Telephone Number"
+        labelPlacement="floating"
+        type="tel"
+        [(ngModel)]="phone"
+        name="phone"
+        required
+      ></ion-input>
+
+      <ion-input
+        class="field"
+        fill="outline"
+        label="Password"
+        labelPlacement="floating"
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+      ></ion-input>
+
+      <ion-checkbox
+        class="terms"
+        labelPlacement="end"
+        justify="start"
+        [(ngModel)]="agreeToTerms"
+        name="agreeToTerms"
+      >I agree with terms of use.</ion-checkbox>
+
+      <ion-button expand="block" class="sign-up-btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating account…' : 'Sign Up' }}
+      </ion-button>
+
+      <div class="links-row">
+        <a routerLink="/login">Already have an account? Sign in</a>
+      </div>
+    </form>
+
+    <p class="copyright">Copyright &copy; <a routerLink="/login">Ride</a> 2026.</p>
+  </div>
+</ion-content>

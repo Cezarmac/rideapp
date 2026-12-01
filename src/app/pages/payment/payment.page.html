@@ -1,0 +1,46 @@
+<ion-content class="payment-content" [fullscreen]="true">
+  <ion-buttons class="back-row">
+    <ion-back-button defaultHref="/ask-ride" text="" color="dark"></ion-back-button>
+  </ion-buttons>
+
+  <div class="payment-wrap">
+    <h1 class="title">Payment</h1>
+    <p class="estimated">
+      Estimated: <strong>US$ {{ estimatedValue.toFixed(2) }}</strong>
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="cards-status" *ngIf="cardsLoading">Loading payment methods…</p>
+
+    <p class="cards-error" *ngIf="cardsError && !cardsLoading">{{ cardsError }}</p>
+
+    <div class="selected-card" *ngIf="!cardsLoading && !cardsError && selectedCard">
+      Paying with <strong>{{ selectedCard.brand }} •••• {{ selectedCard.last4 }}</strong>
+    </div>
+
+    <p class="no-card-message" *ngIf="!cardsLoading && !cardsError && !selectedCard">
+      No payment method yet.
+      <a routerLink="/tabs/profile">Add a card in your Profile</a> to continue.
+    </p>
+
+    <p class="charge-note" *ngIf="selectedCard">
+      The amount will be reserved on your card now and charged only when a driver accepts your ride.
+    </p>
+
+    <p class="pay-error" *ngIf="payError">{{ payError }}</p>
+
+    <div class="actions">
+      <ion-button fill="outline" class="back-btn" (click)="back()">
+        BACK
+      </ion-button>
+      <ion-button
+        class="pay-btn"
+        [disabled]="!payEnabled"
+        (click)="pay()"
+      >
+        {{ paying ? 'REQUESTING…' : 'PAY' }}
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,145 @@
+<ion-content class="ask-ride-content" [fullscreen]="true">
+  <ion-buttons class="back-row">
+    <ion-back-button defaultHref="/tabs/home" text="" color="dark"></ion-back-button>
+  </ion-buttons>
+
+  <div class="ask-ride-wrap">
+    <h1 class="title">Give a Ride</h1>
+
+    <div class="mode-toggle">
+      <button
+        type="button"
+        class="mode-btn"
+        [class.active]="mode === 'person'"
+        (click)="setMode('person')"
+      >Person</button>
+      <button
+        type="button"
+        class="mode-btn"
+        [class.active]="mode === 'package'"
+        (click)="setMode('package')"
+      >Package</button>
+    </div>
+
+    <!-- Saída -->
+    <div class="row destination-row">
+      <input
+        type="text"
+        class="destination-input"
+        placeholder="Leaving from"
+        autocomplete="off"
+        [(ngModel)]="origin"
+        name="origin"
+        (ngModelChange)="onOriginChange()"
+        (keyup.enter)="pickOrigin()"
+      />
+      <button
+        *ngIf="origin"
+        class="icon-btn"
+        type="button"
+        aria-label="Clear origin"
+        (click)="clearOrigin()"
+      >
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <button
+        class="icon-btn"
+        type="button"
+        aria-label="Search origin"
+        [disabled]="searchingOrigin"
+        (click)="pickOrigin()"
+      >
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
+    </div>
+
+    <app-place-suggestions
+      [query]="origin"
+      [resolved]="originCoords !== null"
+      [bias]="currentCoords"
+      (selected)="onOriginSelected($event)"
+    ></app-place-suggestions>
+
+    <!-- Destino -->
+    <div class="row destination-row">
+      <input
+        type="text"
+        class="destination-input"
+        placeholder="Going to"
+        autocomplete="off"
+        [(ngModel)]="destination"
+        name="destination"
+        (ngModelChange)="onDestinationChange()"
+        (keyup.enter)="pickDestination()"
+      />
+      <button
+        class="icon-btn"
+        type="button"
+        aria-label="Search destination"
+        [disabled]="searchingDestination"
+        (click)="pickDestination()"
+      >
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
+    </div>
+
+    <app-place-suggestions
+      [query]="destination"
+      [resolved]="destinationCoords !== null"
+      [bias]="originCoords || currentCoords"
+      (selected)="onDestinationSelected($event)"
+    ></app-place-suggestions>
+
+    <!-- Data e hora da saída -->
+    <div class="date-field">
+      <span class="date-label">Departure Date and Time</span>
+      <input
+        type="datetime-local"
+        class="date-value date-input"
+        [(ngModel)]="departureAt"
+        [min]="minDepartureAt"
+        name="departureAt"
+      />
+    </div>
+
+    <!-- Lugares (pessoa) -->
+    <div class="row info-row" *ngIf="mode === 'person'">
+      <span class="info-label">Available Seats</span>
+      <div class="stepper">
+        <button type="button" class="icon-btn" aria-label="Fewer seats" [disabled]="seats <= 1" (click)="decreaseSeats()">
+          <ion-icon name="remove-outline"></ion-icon>
+        </button>
+        <span class="stepper-value">{{ seats }}</span>
+        <button type="button" class="icon-btn" aria-label="More seats" [disabled]="seats >= maxSeats" (click)="increaseSeats()">
+          <ion-icon name="add-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tamanho do pacote -->
+    <div class="package-size" *ngIf="mode === 'package'">
+      <span class="info-label">Package Size Accepted</span>
+      <div class="mode-toggle size-toggle">
+        <button type="button" class="mode-btn" [class.active]="packageSize === 'small'" (click)="setPackageSize('small')">Small</button>
+        <button type="button" class="mode-btn" [class.active]="packageSize === 'medium'" (click)="setPackageSize('medium')">Medium</button>
+        <button type="button" class="mode-btn" [class.active]="packageSize === 'large'" (click)="setPackageSize('large')">Large</button>
+      </div>
+    </div>
+
+    <p class="destination-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="row info-row">
+      <span class="info-label">Distance</span>
+      <span class="info-value">{{ distanceMiles }} miles</span>
+    </div>
+
+    <div class="row info-row">
+      <span class="info-label">{{ mode === 'person' ? 'Estimate per Seat' : 'Estimate Value' }}</span>
+      <span class="info-value">US$ {{ estimateValue.toFixed(2) }}</span>
+    </div>
+
+    <ion-button expand="block" class="confirm-btn" [disabled]="!canConfirm" (click)="confirm()">
+      {{ saving ? 'Publishing…' : 'Offer Ride' }}
+    </ion-button>
+  </div>
+</ion-content>

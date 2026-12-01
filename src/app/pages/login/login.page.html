@@ -1,0 +1,53 @@
+<ion-content class="login-content" fullscreen>
+  <div class="login-wrap">
+    <h1 class="brand">Ride</h1>
+
+    <h2 class="title">Sign in</h2>
+
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <form (ngSubmit)="signIn()">
+      <ion-input
+        class="field"
+        fill="outline"
+        label="Email Address"
+        labelPlacement="floating"
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+      ></ion-input>
+
+      <ion-input
+        class="field"
+        fill="outline"
+        label="Password"
+        labelPlacement="floating"
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+      ></ion-input>
+
+      <ion-checkbox
+        class="remember"
+        labelPlacement="end"
+        justify="start"
+        [(ngModel)]="rememberMe"
+        name="rememberMe"
+      >Remember me</ion-checkbox>
+
+      <ion-button expand="block" class="sign-in-btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Signing in…' : 'Sign In' }}
+      </ion-button>
+
+      <div class="links-row">
+        <!-- <a routerLink="/login">Forgot password?</a> -->
+         <a routerLink="/forgot-password">Forgot password?</a>
+        <a routerLink="/signup">Don't have an account? Sign Up</a>
+      </div>
+    </form>
+
+    <p class="copyright">Copyright &copy; <a routerLink="/login">Ride</a> 2026.</p>
+  </div>
+</ion-content>

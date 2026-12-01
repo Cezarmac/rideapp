@@ -1,0 +1,108 @@
+<ion-content class="ride-content" [fullscreen]="true">
+  <div class="ride-wrap">
+    <h1 class="brand">Ride</h1>
+    <h2 class="subtitle">View My Rides</h2>
+
+    <!-- A aba "Accept a Ride" só aparece para motoristas aprovados -->
+    <div class="view-toggle" *ngIf="isDriver">
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="view === 'confirmed'"
+        (click)="setView('confirmed')"
+      >Rides Confirmed</button>
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="view === 'accept'"
+        (click)="setView('accept')"
+      >Accept a Ride</button>
+    </div>
+
+    <div class="banner-success" *ngIf="showRequestedBanner && view === 'confirmed'">
+      Ride requested! Nearby drivers are being notified. Your card will only be charged when a driver accepts.
+    </div>
+
+    <p class="action-error" *ngIf="actionError">{{ actionError }}</p>
+
+    <div class="list-toolbar">
+      <button type="button" class="refresh-btn" (click)="refresh()">Refresh</button>
+    </div>
+
+    <!-- Rides Confirmed: corridas do usuário (passageiro ou motorista) -->
+    <ng-container *ngIf="view === 'confirmed'">
+      <p class="status-text" *ngIf="myRidesLoading">Loading your rides…</p>
+      <p class="error-text" *ngIf="myRidesError && !myRidesLoading">{{ myRidesError }}</p>
+
+      <div class="empty-state" *ngIf="!myRidesLoading && !myRidesError && myRides.length === 0">
+        <p>You don't have any confirmed rides yet.</p>
+      </div>
+
+      <div class="ride-card" *ngFor="let ride of myRides" [class.ride-card-active]="isActive(ride)">
+        <p class="active-label" *ngIf="isActive(ride)">{{ activeLabel(ride) }}</p>
+
+        <div class="ride-card-header">
+          <span class="status-badge" [ngClass]="'status-' + ride.status">{{ statusLabel(ride.status) }}</span>
+          <span class="ride-amount">US$ {{ ride.amount.toFixed(2) }}</span>
+        </div>
+        <p class="route"><span>From</span> {{ ride.pickupAddress || 'Pickup location' }}</p>
+        <p class="route"><span>To</span> {{ ride.destinationAddress || 'Destination' }}</p>
+        <p class="meta">
+          {{ ride.distanceMiles }} miles · {{ ride.createdAt | date: 'short' }}
+          <ng-container *ngIf="ride.role === 'driver'"> · You are the driver</ng-container>
+        </p>
+
+        <button
+          *ngIf="isActive(ride)"
+          type="button"
+          class="chat-btn"
+          (click)="openChat(ride)"
+        >
+          <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          Chat with your {{ ride.role === 'driver' ? 'passenger' : 'driver' }}
+        </button>
+
+        <button
+          *ngIf="canCancel(ride)"
+          type="button"
+          class="secondary-btn"
+          [disabled]="busyRideId === ride.id"
+          (click)="cancel(ride)"
+        >
+          {{ busyRideId === ride.id ? 'Canceling…' : 'Cancel ride' }}
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- Accept a Ride: pedidos perto da casa do motorista -->
+    <ng-container *ngIf="view === 'accept'">
+      <p class="status-text" *ngIf="availableLoading">Looking for ride requests…</p>
+      <p class="info-text" *ngIf="availableError && !availableLoading">{{ availableError }}</p>
+
+      <div class="empty-state" *ngIf="!availableLoading && !availableError && availableRides.length === 0">
+        <p>No ride requests nearby right now.</p>
+      </div>
+
+      <div class="ride-card" *ngFor="let ride of availableRides">
+        <div class="ride-card-header">
+          <span class="status-badge status-requested">{{ ride.distanceFromHomeKm }} km from your home</span>
+          <span class="ride-amount">US$ {{ ride.amount.toFixed(2) }}</span>
+        </div>
+        <p class="route"><span>From</span> {{ ride.pickupAddress || 'Pickup location' }}</p>
+        <p class="route"><span>To</span> {{ ride.destinationAddress || 'Destination' }}</p>
+        <p class="meta">
+          {{ ride.distanceMiles }} miles · {{ ride.mode === 'package' ? 'Package' : 'Person' }} ·
+          {{ ride.createdAt | date: 'short' }}
+        </p>
+        <button
+          type="button"
+          class="primary-btn"
+          [disabled]="busyRideId === ride.id"
+          (click)="accept(ride)"
+        >
+          {{ busyRideId === ride.id ? 'Accepting…' : 'Accept ride' }}
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

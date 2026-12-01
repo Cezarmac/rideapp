@@ -1,0 +1,203 @@
+ion-toolbar {
+  --color: #ffffff;
+  text-align: center;
+
+  ion-title {
+    font-weight: 500;
+  }
+}
+
+.home-content {
+  --background: #ffffff;
+  position: relative;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  padding: 14px 14px 10px;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--ride-purple-tint);
+  border-radius: 10px;
+  padding: 0 14px;
+  height: 44px;
+
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 15px;
+    color: #444;
+
+    &::placeholder {
+      color: #a6a3c4;
+    }
+  }
+
+  .clear-icon {
+    color: #6b6b6b;
+    font-size: 18px;
+    cursor: pointer;
+  }
+}
+
+.search-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: var(--ride-purple-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    color: var(--ride-purple);
+    font-size: 20px;
+  }
+}
+
+.map-placeholder {
+  height: 46vh;
+  min-height: 260px;
+  background:
+    repeating-linear-gradient(135deg, #eef0f2 0 2px, #f7f8f9 2px 40px),
+    #eef0f2;
+}
+
+.action-sheet {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  margin-top: -20px;
+  padding: 10px 16px 24px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.drag-handle {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e0e0e6;
+  margin: 4px auto 16px;
+}
+
+.action-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ride-purple-tint);
+  border: none;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  .action-text {
+    h2 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #1c1c1e;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      color: #7a7a83;
+    }
+  }
+
+  .action-emoji {
+    font-size: 30px;
+    line-height: 1;
+  }
+}
+
+.map-container {
+  position: relative;
+  height: 46vh;
+  min-height: 260px;
+}
+
+.map-host {
+  width: 100%;
+  height: 100%;
+  background: #eef0f2;
+}
+
+.locate-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+
+  ion-icon {
+    color: var(--ride-purple);
+    font-size: 20px;
+  }
+}
+
+.map-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #6b6b74;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 500;
+}
+
+.map-status-error {
+  color: #b3261e;
+}
+
+.action-card.locked {
+  background: #f1f1f4;
+  border-color: #dcdce2;
+  cursor: not-allowed;
+
+  h2 {
+    color: #9a9aa5;
+  }
+
+  .action-emoji {
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+}
+
+.locked-message {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #8a8a95;
+  font-size: 13px;
+
+  ion-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+}

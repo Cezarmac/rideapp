@@ -1,0 +1,121 @@
+.payment-content {
+  --background: #ffffff;
+}
+
+.back-row {
+  padding: 6px 6px 0;
+}
+
+.payment-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 6px 24px 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1c1c1e;
+  margin: 4px 0 8px;
+}
+
+.estimated {
+  color: #9a9aa2;
+  font-size: 14px;
+  margin: 0 0 18px;
+
+  strong {
+    color: #4a4a52;
+  }
+}
+
+.divider {
+  height: 1px;
+  background: #e5e4ec;
+  margin-bottom: 18px;
+}
+
+.cards-status {
+  color: #9a9aa2;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.cards-error {
+  color: #b3261e;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.selected-card {
+  background: var(--ride-purple-tint);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #4a4a52;
+  margin-bottom: 18px;
+
+  strong {
+    color: #1c1c1e;
+  }
+}
+
+.charge-note {
+  color: #8a8a92;
+  font-size: 13px;
+  margin: -6px 0 18px;
+}
+
+.pay-error {
+  background: #fdecea;
+  color: #b3261e;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.no-card-message {
+  font-size: 14px;
+  color: #6b6b74;
+  margin: 0 0 18px;
+
+  a {
+    color: var(--ride-blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.back-btn {
+  --border-radius: 8px;
+  --border-color: var(--ride-purple);
+  --color: var(--ride-purple);
+  font-weight: 600;
+  text-transform: none;
+  height: 42px;
+  flex: 1;
+}
+
+.pay-btn {
+  --background: var(--ride-purple);
+  --background-hover: var(--ion-color-primary-shade);
+  --color: #ffffff;
+  --border-radius: 8px;
+  font-weight: 600;
+  text-transform: none;
+  height: 42px;
+  flex: 1;
+
+  // Desabilitado (sem cartão cadastrado): cinza, como no mockup original.
+  &[disabled] {
+    --background: #d9d9de;
+    --color: #9a9aa2;
+    opacity: 1;
+  }
+}

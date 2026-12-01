@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1071879185828",
+    "project_id": "rideforyou-f13c5",
+    "storage_bucket": "rideforyou-f13c5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071879185828:android:a48cf71f5b49680dca0d31",
+        "android_client_info": {
+          "package_name": "com.ridetoyou"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6L-6g-XXLrSzbIJqnv6kpP5SJuVbfwwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

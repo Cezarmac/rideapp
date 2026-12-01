@@ -1,0 +1,364 @@
+.profile-content {
+  --background: #fbfbfd;
+}
+
+.profile-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 18px 18px 32px;
+}
+
+.brand {
+  color: var(--ride-purple);
+  font-weight: 700;
+  font-size: 24px;
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.avatar-row {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 8px;
+}
+
+// Largura e altura iguais + border-radius 50% = círculo perfeito.
+// flex-shrink e aspect-ratio impedem que o layout "amasse" o avatar.
+.avatar {
+  width: 88px;
+  height: 88px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2b2b33, #55555f 45%, #1a1a20);
+
+  // Quando a foto real for adicionada (<img> dentro de .avatar), ela
+  // preenche o círculo sem distorcer, cortando o excesso.
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.avatar-status,
+.avatar-error {
+  margin: 0 0 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.avatar-status {
+  color: var(--ride-gray-text, #6b6b76);
+}
+
+.avatar-error {
+  color: #b3261e;
+}
+
+.avatar-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ride-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    color: #ffffff;
+    font-size: 13px;
+  }
+}
+
+.name {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  color: #1c1c1e;
+  margin: 0 0 18px;
+}
+
+.accordion-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  background: transparent;
+  padding: 16px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6b6b74;
+  cursor: pointer;
+}
+
+.chevron-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ride-purple-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    color: var(--ride-purple);
+    font-size: 16px;
+  }
+}
+
+.accordion-body {
+  padding: 0 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-label {
+  display: block;
+  position: relative;
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--ride-gray-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: #1c1c1e;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+
+    &::placeholder {
+      color: #9a9aa2;
+    }
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  &.bordered {
+    padding-top: 6px;
+
+    .caption {
+      position: absolute;
+      top: -6px;
+      left: 10px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 11px;
+      color: #8a8a92;
+      z-index: 1;
+    }
+
+    input,
+    textarea {
+      padding-top: 14px;
+    }
+  }
+}
+
+.license-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: var(--ride-purple);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  padding: 13px;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 17px;
+  }
+}
+
+.update-btn {
+  width: 100%;
+  border: 1px solid var(--ride-purple);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ride-purple);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  padding: 13px;
+  cursor: pointer;
+}
+
+.card-columns {
+  display: flex;
+  justify-content: space-between;
+  color: #9a9aa2;
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+.cards-status {
+  color: #9a9aa2;
+  font-size: 13px;
+  margin: 0;
+}
+
+.cards-error,
+.add-card-error {
+  color: #b3261e;
+  font-size: 13px;
+  margin: 0;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--ride-purple-tint);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.card-info {
+  flex: 1;
+  font-size: 14px;
+  color: #1c1c1e;
+}
+
+.card-exp {
+  font-size: 13px;
+  color: #6b6b74;
+}
+
+.card-remove-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    color: #b3261e;
+    font-size: 15px;
+  }
+}
+
+.add-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.stripe-card-element {
+  border: 1px solid var(--ride-gray-border);
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+  min-height: 46px;
+  box-sizing: border-box;
+}
+
+.secure-note {
+  color: #8a8a92;
+  font-size: 12px;
+  margin: -4px 0 0;
+}
+
+.license-btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.field-hint {
+  color: #8a8a92;
+  font-size: 12px;
+  margin: -10px 0 0 2px;
+}
+
+.driver-message {
+  background: #e8f5e9;
+  color: #1e5e24;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 0;
+}
+
+.driver-error {
+  color: #b3261e;
+  font-size: 13px;
+  margin: 0;
+}
+
+.update-btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.status-row {
+  display: flex;
+}
+
+.status-chip {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 4px 12px;
+  background: #f1f1f4;
+  color: #6b6b74;
+
+  &.chip-pending {
+    background: #fff4e5;
+    color: #8a5300;
+  }
+
+  &.chip-approved {
+    background: #e8f5e9;
+    color: #1e5e24;
+  }
+
+  &.chip-rejected {
+    background: #fdecea;
+    color: #b3261e;
+  }
+}
+
+.file-input {
+  display: none;
+}
+
+.license-preview {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border: 1px solid var(--ride-gray-border);
+  border-radius: 8px;
+  background: #fbfbfd;
+}

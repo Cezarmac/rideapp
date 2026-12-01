@@ -1,0 +1,153 @@
+.ask-ride-content {
+  --background: #ffffff;
+}
+
+.back-row {
+  padding: 6px 6px 0;
+}
+
+.ask-ride-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 4px 22px 32px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1c1c1e;
+  margin: 4px 0 22px;
+}
+
+.mode-toggle {
+  display: flex;
+  border: 1px solid var(--ride-purple);
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  width: fit-content;
+}
+
+.mode-btn {
+  border: none;
+  background: #ffffff;
+  color: var(--ride-purple);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 22px;
+  cursor: pointer;
+
+  &.active {
+    background: var(--ride-purple);
+    color: #ffffff;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ride-purple-tint);
+  border-radius: 12px;
+  padding: 14px 14px;
+  margin-bottom: 16px;
+}
+
+.pickup-text {
+  color: #9a97b8;
+  font-size: 15px;
+}
+
+.destination-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #1c1c1e;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 0;
+
+  &::placeholder {
+    color: #9a97b8;
+  }
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    color: var(--ride-purple);
+    font-size: 17px;
+  }
+
+  &[disabled] {
+    opacity: 0.5;
+  }
+}
+
+.destination-error {
+  color: #b3261e;
+  font-size: 13px;
+  margin: -10px 0 16px 2px;
+}
+
+.date-field {
+  border: 1px solid var(--ride-gray-border);
+  border-radius: 8px;
+  padding: 6px 14px 12px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.date-label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  background: #ffffff;
+  padding: 0 6px;
+  font-size: 12px;
+  color: #8a8a92;
+}
+
+.date-value {
+  font-size: 15px;
+  color: #1c1c1e;
+  padding-top: 8px;
+}
+
+.info-row {
+  background: transparent;
+  border: 1px solid #eeecf5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.info-label {
+  color: #9a9aa2;
+  font-size: 14px;
+}
+
+.info-value {
+  color: #1c1c1e;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.confirm-btn {
+  --background: var(--ride-purple);
+  --background-hover: var(--ion-color-primary-shade);
+  --border-radius: 24px;
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 16px;
+  margin-top: 12px;
+}

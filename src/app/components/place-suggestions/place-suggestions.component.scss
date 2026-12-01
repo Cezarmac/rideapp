@@ -1,0 +1,83 @@
+:host {
+  display: block;
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  top: -8px; // encosta no campo logo acima
+  left: 0;
+  right: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e3e1f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+
+  &:not(:last-of-type) {
+    border-bottom: 1px solid #f0eff6;
+  }
+
+  &:hover,
+  &:active {
+    background: #f4f2fd;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.pin {
+  flex-shrink: 0;
+  font-size: 18px;
+  margin-top: 2px;
+  color: #4b3fb5;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1b22;
+}
+
+.secondary {
+  font-size: 12px;
+  color: #77758a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.message {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.powered {
+  padding: 6px 14px 4px;
+  font-size: 11px;
+  color: #a09eb0;
+  text-align: right;
+}
