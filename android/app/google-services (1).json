@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:1071879185828:android:953bf252ca5585daca0d31",
+        "android_client_info": {
+          "package_name": "com.rideforyou"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6L-6g-XXLrSzbIJqnv6kpP5SJuVbfwwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:1071879185828:android:a48cf71f5b49680dca0d31",
         "android_client_info": {
           "package_name": "com.ridetoyou"
