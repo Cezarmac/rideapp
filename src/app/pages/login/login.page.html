@@ -1,53 +1,78 @@
-<ion-content class="login-content" fullscreen>
-  <div class="login-wrap">
+<ion-content class="auth-content" fullscreen>
+  <!-- Enquanto confere a sessão salva, não mostra o formulário -->
+  <div class="session-check" *ngIf="checkingSession">
     <h1 class="brand">Ride</h1>
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
 
+  <div class="auth-wrap" *ngIf="!checkingSession">
+    <h1 class="brand">Ride</h1>
     <h2 class="title">Sign in</h2>
+    <p class="subtitle">Welcome back! Sign in to continue.</p>
 
     <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-    <form (ngSubmit)="signIn()">
+    <form (ngSubmit)="signIn()" class="auth-form">
       <ion-input
+        mode="md"
         class="field"
         fill="outline"
         label="Email Address"
         labelPlacement="floating"
         type="email"
+        inputmode="email"
+        autocomplete="email"
         [(ngModel)]="email"
         name="email"
         required
       ></ion-input>
 
-      <ion-input
-        class="field"
-        fill="outline"
-        label="Password"
-        labelPlacement="floating"
-        type="password"
-        [(ngModel)]="password"
-        name="password"
-        required
-      ></ion-input>
+      <div class="password-wrap">
+        <ion-input
+          mode="md"
+          class="field password-field"
+          fill="outline"
+          label="Password"
+          labelPlacement="floating"
+          [type]="showPassword ? 'text' : 'password'"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+          name="password"
+          required
+        ></ion-input>
+        <button
+          type="button"
+          class="eye-btn"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          (click)="showPassword = !showPassword"
+        >
+          <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </button>
+      </div>
 
-      <ion-checkbox
-        class="remember"
-        labelPlacement="end"
-        justify="start"
-        [(ngModel)]="rememberMe"
-        name="rememberMe"
-      >Remember me</ion-checkbox>
+      <div class="options-row">
+        <ion-checkbox
+          mode="md"
+          class="remember"
+          labelPlacement="end"
+          justify="start"
+          [(ngModel)]="rememberMe"
+          name="rememberMe"
+        >Keep me signed in</ion-checkbox>
 
-      <ion-button expand="block" class="sign-in-btn" type="submit" [disabled]="loading">
+        <a routerLink="/forgot-password" class="link">Forgot password?</a>
+      </div>
+
+      <ion-button expand="block" class="primary-btn" type="submit" [disabled]="loading">
         {{ loading ? 'Signing in…' : 'Sign In' }}
       </ion-button>
-
-      <div class="links-row">
-        <!-- <a routerLink="/login">Forgot password?</a> -->
-         <a routerLink="/forgot-password">Forgot password?</a>
-        <a routerLink="/signup">Don't have an account? Sign Up</a>
-      </div>
     </form>
 
-    <p class="copyright">Copyright &copy; <a routerLink="/login">Ride</a> 2026.</p>
+    <p class="switch-text">
+      Don't have an account?
+      <a routerLink="/signup" class="link strong">Sign Up</a>
+    </p>
+
+    <p class="copyright">Copyright &copy; Ride 2026.</p>
   </div>
 </ion-content>

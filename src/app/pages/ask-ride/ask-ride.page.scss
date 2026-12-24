@@ -151,3 +151,15 @@
   font-size: 16px;
   margin-top: 12px;
 }
+
+// Afasta a seta de voltar e o título da área do relógio e do notch.
+.back-row {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 8px;
+  z-index: 10;
+}
+
+.ask-ride-wrap {
+  padding-top: calc(env(safe-area-inset-top) + 56px);
+}

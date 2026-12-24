@@ -3,11 +3,19 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { chatbubbleEllipsesOutline } from 'ionicons/icons';
+import { chatbubbleEllipsesOutline, navigateOutline } from 'ionicons/icons';
 import { Ride, RideStatus, RidesService } from '../../core/rides.services';
 import { UserService } from '../../core/user.service';
 
 type RideView = 'confirmed' | 'accept';
+
+/** Campos de coordenadas que o servidor passou a enviar em cada corrida. */
+type RideWithCoords = Ride & {
+  pickupLat?: number;
+  pickupLng?: number;
+  destinationLat?: number;
+  destinationLng?: number;
+};
 
 const STATUS_LABELS: Record<RideStatus, string> = {
   pending_payment: 'Awaiting payment',
@@ -48,7 +56,7 @@ export class RidePage {
     private ridesService: RidesService,
     private userService: UserService
   ) {
-    addIcons({ chatbubbleEllipsesOutline });
+    addIcons({ chatbubbleEllipsesOutline, navigateOutline });
   }
 
   /**
@@ -156,6 +164,32 @@ export class RidePage {
     } finally {
       this.busyRideId = null;
     }
+  }
+
+  /** Só o motorista de uma corrida aceita vê o botão do Waze. */
+  canNavigate(ride: Ride): boolean {
+    const r = ride as RideWithCoords;
+    return (
+      ride.status === 'accepted' &&
+      ride.role === 'driver' &&
+      typeof r.pickupLat === 'number' &&
+      typeof r.pickupLng === 'number'
+    );
+  }
+
+  /**
+   * Abre o Waze com o trajeto até o ponto de partida do passageiro.
+   * Se o Waze não estiver instalado, o link abre a página do Waze,
+   * que oferece baixar o app ou seguir pelo navegador.
+   */
+  openWaze(ride: Ride) {
+    const r = ride as RideWithCoords;
+    if (typeof r.pickupLat !== 'number' || typeof r.pickupLng !== 'number') {
+      this.actionError = 'Pickup location is not available for this ride.';
+      return;
+    }
+    const url = `https://waze.com/ul?ll=${r.pickupLat},${r.pickupLng}&navigate=yes`;
+    window.open(url, '_system');
   }
 
   openChat(ride: Ride) {

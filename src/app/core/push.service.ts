@@ -85,15 +85,28 @@ export class PushService {
       })
     );
 
-    // Usuário tocou na notificação: abre a aba certa.
+    // Usuário tocou na notificação: abre a tela certa.
     this.listeners.push(
       await FirebaseMessaging.addListener('notificationActionPerformed', (event) => {
         const data = (event.notification.data ?? {}) as Record<string, string>;
-        const view = data['type'] === 'ride_requested' ? 'accept' : 'confirmed';
-        this.zone.run(() => {
-          this.router.navigate(['/tabs/ride'], { queryParams: { view } });
-        });
+        this.zone.run(() => this.openFromNotification(data));
       })
     );
+  }
+
+  /** Decide para onde ir conforme o tipo da notificação. */
+  private openFromNotification(data: Record<string, string>) {
+    const type = data['type'];
+    const rideId = Number(data['rideId']);
+
+    // Mensagem nova no chat: abre a conversa daquela corrida.
+    if (type === 'chat_message' && Number.isInteger(rideId) && rideId > 0) {
+      this.router.navigate(['/rides', rideId, 'chat']);
+      return;
+    }
+
+    // Pedido de corrida novo (para motoristas) ou outras atualizações da corrida.
+    const view = type === 'ride_requested' ? 'accept' : 'confirmed';
+    this.router.navigate(['/tabs/ride'], { queryParams: { view } });
   }
 }

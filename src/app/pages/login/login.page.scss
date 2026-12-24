@@ -1,82 +1,179 @@
-.login-content {
+// Estilo compartilhado pelas telas de Login e Sign up.
+// (o signup.page.scss tem o mesmo conteúdo, mais o botão de voltar)
+
+$purple: #4b3fb5;
+$purple-light: #f4f2fd;
+$border: #c9c6dc;
+$text: #1c1b22;
+$muted: #77758a;
+$danger: #b3261e;
+
+.auth-content {
   --background: #ffffff;
 }
 
-.login-wrap {
+.auth-wrap {
   max-width: 420px;
   margin: 0 auto;
-  padding: 32px 24px 24px;
+  padding: calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 24px);
+}
+
+.session-check {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  ion-spinner {
+    color: $purple;
+  }
 }
 
 .brand {
-  color: var(--ride-purple);
-  font-weight: 700;
-  font-size: 28px;
-  margin: 8px 0 56px;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: $purple;
 }
 
 .title {
-  color: #9a9aa2;
-  font-weight: 400;
+  margin: 28px 0 4px;
   font-size: 26px;
+  font-weight: 700;
+  color: $text;
+}
+
+.subtitle {
   margin: 0 0 24px;
+  font-size: 15px;
+  color: $muted;
 }
 
 .error-message {
-  background: #fdecea;
-  color: #b3261e;
-  border-radius: 6px;
+  margin: 0 0 16px;
   padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: $danger;
   font-size: 14px;
-  margin: -8px 0 20px;
 }
 
-.field {
-  margin-bottom: 18px;
-  --border-radius: 4px;
-  --border-color: var(--ride-gray-border);
-  --padding-start: 14px;
-}
-
-.remember {
-  --checkbox-background-checked: var(--ride-purple);
-  font-size: 15px;
-  color: #222;
-  margin: 6px 0 22px;
-}
-
-.sign-in-btn {
-  --background: var(--ride-blue);
-  --background-hover: var(--ion-color-secondary-shade);
-  --border-radius: 4px;
-  height: 46px;
-  font-weight: 500;
-  text-transform: none;
-  font-size: 16px;
-  margin-bottom: 14px;
-}
-
-.links-row {
+.auth-form {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 14px;
+  flex-direction: column;
+  gap: 16px;
+}
 
-  a {
-    color: var(--ride-blue);
-    text-decoration: none;
+// ----- Campos com borda bem visível -----
+// mode="md" no HTML faz a borda aparecer também no iPhone.
+.field {
+  --background: #ffffff;
+  --color: #{$text};
+  --placeholder-color: #{$muted};
+  --border-color: #{$border};
+  --border-width: 1.5px;
+  --border-radius: 12px;
+  --highlight-color-focused: #{$purple};
+  --highlight-color-valid: #{$purple};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  min-height: 56px;
+  font-size: 16px; // 16px evita o zoom automático do iPhone ao tocar no campo
+}
+
+.field.has-focus {
+  --border-width: 2px;
+}
+
+// Botão do olho (mostrar/esconder senha) por cima do campo.
+.password-wrap {
+  position: relative;
+}
+
+.password-field {
+  --padding-end: 52px;
+}
+
+.eye-btn {
+  position: absolute;
+  top: 6px; // alinhado com o campo (o texto de ajuda fica embaixo)
+  right: 6px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: $muted;
+  font-size: 22px;
+  cursor: pointer;
+
+  &:active {
+    background: rgba(0, 0, 0, 0.06);
   }
+}
+
+// ----- Checkbox e links -----
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.remember,
+.terms {
+  --size: 22px;
+  --border-color: #{$border};
+  --border-width: 1.5px;
+  --border-radius: 6px;
+  --checkbox-background-checked: #{$purple};
+  --border-color-checked: #{$purple};
+  font-size: 14px;
+  color: $text;
+}
+
+.link {
+  color: $purple;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link.strong {
+  font-weight: 700;
+}
+
+// ----- Botão principal -----
+.primary-btn {
+  --background: #{$purple};
+  --background-activated: #3c3290;
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.switch-text {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 15px;
+  color: $muted;
 }
 
 .copyright {
+  margin: 40px 0 0;
   text-align: center;
-  color: var(--ride-gray-text);
   font-size: 13px;
-  margin-top: 48px;
-
-  a {
-    color: var(--ride-gray-text);
-    text-decoration: underline;
-  }
+  color: #a09eb0;
 }

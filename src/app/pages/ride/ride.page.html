@@ -53,6 +53,16 @@
         </p>
 
         <button
+          *ngIf="canNavigate(ride)"
+          type="button"
+          class="waze-btn"
+          (click)="openWaze(ride)"
+        >
+          <ion-icon name="navigate-outline"></ion-icon>
+          Navigate to pickup with Waze
+        </button>
+
+        <button
           *ngIf="isActive(ride)"
           type="button"
           class="chat-btn"

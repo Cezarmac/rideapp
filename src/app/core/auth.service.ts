@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { API_BASE_URL } from '../config/api.config';
-import { setAuthToken } from './auth-storage';
+import { setAuthToken, clearAuthToken } from './auth-storage';
 
 export interface AuthUser {
   id: number;
@@ -42,9 +42,12 @@ export class AuthService {
     return res.user;
   }
 
-  async login(email: string, password: string): Promise<AuthUser> {
+  /**
+   * @param remember true = continua logado mesmo fechando o app.
+   */
+  async login(email: string, password: string, remember = true): Promise<AuthUser> {
     const res = await this.post<AuthResponse>('/auth/login', { email, password });
-    setAuthToken(res.token);
+    setAuthToken(res.token, remember);
     return res.user;
   }
 
@@ -56,6 +59,11 @@ export class AuthService {
     const res = await this.post<AuthResponse>('/auth/reset-password', { email, code, password });
     setAuthToken(res.token);
     return res.user;
+  }
+
+  /** Sai da conta: apaga o token salvo no aparelho. */
+  logout(): void {
+    clearAuthToken();
   }
 
   private async post<T>(path: string, body: unknown): Promise<T> {

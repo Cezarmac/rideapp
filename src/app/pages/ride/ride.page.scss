@@ -240,3 +240,32 @@
     opacity: 0.85;
   }
 }
+
+// ===== Botão do Waze (só para o motorista) =====
+// Cole no FINAL do ride.page.scss.
+
+.waze-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid #33ccff;
+  border-radius: 10px;
+  background: #e8f9ff;
+  color: #0a6f8f;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  &:active {
+    opacity: 0.85;
+  }
+}
