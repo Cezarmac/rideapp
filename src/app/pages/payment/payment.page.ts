@@ -16,6 +16,8 @@ import { StripeService } from '../../core/stripe.service';
 })
 export class PaymentPage implements OnInit {
   estimatedValue = 0;
+  /** Horário marcado (null = agora), para mostrar na tela se quiser. */
+  scheduledAt: string | null = null;
 
   cards: Card[] = [];
   cardsLoading = true;
@@ -35,7 +37,9 @@ export class PaymentPage implements OnInit {
   async ngOnInit() {
     // Estimativa calculada em "Ask a Ride". O valor realmente cobrado é
     // recalculado pelo servidor a partir das coordenadas da corrida.
-    this.estimatedValue = this.rideRequestService.getRide()?.estimateValue ?? 0;
+    const ride = this.rideRequestService.getRide();
+    this.estimatedValue = ride?.estimateValue ?? 0;
+    this.scheduledAt = ride?.scheduledAt ?? null;
     await this.loadCards();
   }
 
@@ -89,7 +93,8 @@ export class PaymentPage implements OnInit {
         destination: ride.destination,
         pickupAddress: ride.pickupAddress,
         destinationAddress: ride.destinationAddress,
-        mode: ride.mode
+        mode: ride.mode,
+        scheduledAt: ride.scheduledAt
       });
 
       // O banco pode exigir autenticação 3D Secure: o Stripe.js abre a janela

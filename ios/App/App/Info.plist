@@ -68,6 +68,10 @@
             <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
             <key>UISceneStoryboardFile</key>
             <string>Main</string>
+            <key>LSApplicationQueriesSchemes</key>
+            <array>
+              <string>waze</string>
+            </array>
           </dict>
         </array>
       </dict>

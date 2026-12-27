@@ -201,3 +201,21 @@ ion-toolbar {
     flex-shrink: 0;
   }
 }
+
+// ===== Busca do ponto de partida com sugestões =====
+// Cole no FINAL do home.page.scss.
+
+.search-area {
+  position: relative;
+  z-index: 20; // a lista de sugestões fica por cima do mapa
+}
+
+.home-suggestions {
+  margin: 0 16px;
+}
+
+.search-error {
+  margin: 4px 16px 0;
+  font-size: 13px;
+  color: #b3261e;
+}

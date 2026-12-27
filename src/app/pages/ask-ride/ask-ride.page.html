@@ -21,17 +21,70 @@
       >Package</button>
     </div>
 
-    <div class="row pickup-row">
-      <span class="pickup-text">{{ pickupAddress || 'Pickup location' }}</span>
-      <button class="icon-btn" type="button" aria-label="Clear pickup" (click)="clearPickup()">
+    <div class="row destination-row">
+      <input
+        type="text"
+        class="destination-input"
+        placeholder="Pickup location"
+        autocomplete="off"
+        [(ngModel)]="pickupAddress"
+        name="pickupAddress"
+        (ngModelChange)="onPickupChange()"
+        (keyup.enter)="pickPickup()"
+      />
+      <button
+        *ngIf="pickupAddress"
+        class="icon-btn"
+        type="button"
+        aria-label="Clear pickup"
+        (click)="clearPickup()"
+      >
         <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <button
+        *ngIf="!pickupAddress"
+        class="icon-btn"
+        type="button"
+        aria-label="Use my location"
+        (click)="useMyLocation()"
+      >
+        <ion-icon name="locate-outline"></ion-icon>
+      </button>
+      <button
+        class="icon-btn"
+        type="button"
+        aria-label="Search pickup"
+        [disabled]="searchingPickup"
+        (click)="pickPickup()"
+      >
+        <ion-icon name="search-outline"></ion-icon>
       </button>
     </div>
 
+    <app-place-suggestions
+      [query]="pickupAddress"
+      [resolved]="pickupCoords !== null"
+      [bias]="gpsCoords"
+      (selected)="onPickupSelected($event)"
+    ></app-place-suggestions>
+
     <div class="date-field">
       <span class="date-label">Date and Time</span>
-      <div class="date-value">{{ dateTime }}</div>
+      <input
+        type="datetime-local"
+        class="date-value date-input"
+        [(ngModel)]="dateTime"
+        [min]="minDateTime"
+        [max]="maxDateTime"
+        name="dateTime"
+        (ngModelChange)="onDateTimeChange()"
+        (focus)="refreshMinDateTime()"
+      />
     </div>
+
+    <p class="schedule-hint">
+      {{ isScheduled ? 'Scheduled ride · up to 6 days ahead' : 'Ride for now · tap the date to schedule' }}
+    </p>
 
     <div class="row destination-row">
       <input
@@ -58,7 +111,7 @@
     <app-place-suggestions
       [query]="destination"
       [resolved]="destinationCoords !== null"
-      [bias]="pickupCoords"
+      [bias]="pickupCoords || gpsCoords"
       (selected)="onDestinationSelected($event)"
     ></app-place-suggestions>
 

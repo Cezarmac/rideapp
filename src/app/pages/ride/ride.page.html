@@ -45,6 +45,9 @@
           <span class="status-badge" [ngClass]="'status-' + ride.status">{{ statusLabel(ride.status) }}</span>
           <span class="ride-amount">US$ {{ ride.amount.toFixed(2) }}</span>
         </div>
+        <p class="scheduled-line" *ngIf="ride.scheduledAt">
+          Scheduled for {{ ride.scheduledAt | date: 'EEE, MMM d · h:mm a' }}
+        </p>
         <p class="route"><span>From</span> {{ ride.pickupAddress || 'Pickup location' }}</p>
         <p class="route"><span>To</span> {{ ride.destinationAddress || 'Destination' }}</p>
         <p class="meta">
@@ -98,6 +101,9 @@
           <span class="status-badge status-requested">{{ ride.distanceFromHomeKm }} km from your home</span>
           <span class="ride-amount">US$ {{ ride.amount.toFixed(2) }}</span>
         </div>
+        <p class="scheduled-line" *ngIf="ride.scheduledAt">
+          Scheduled for {{ ride.scheduledAt | date: 'EEE, MMM d · h:mm a' }}
+        </p>
         <p class="route"><span>From</span> {{ ride.pickupAddress || 'Pickup location' }}</p>
         <p class="route"><span>To</span> {{ ride.destinationAddress || 'Destination' }}</p>
         <p class="meta">

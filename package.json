@@ -23,6 +23,7 @@
     "@capacitor-firebase/messaging": "^8.7.0",
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.0.0",
+    "@capacitor/app-launcher": "^8.0.2",
     "@capacitor/core": "^8.0.0",
     "@capacitor/geolocation": "^8.0.0",
     "@capacitor/haptics": "^8.0.0",

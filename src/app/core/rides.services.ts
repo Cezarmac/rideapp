@@ -11,9 +11,15 @@ export interface Ride {
   role: 'passenger' | 'driver';
   pickupAddress: string | null;
   destinationAddress: string | null;
+  pickupLat?: number;
+  pickupLng?: number;
+  destinationLat?: number;
+  destinationLng?: number;
   distanceMiles: number;
   amount: number; // em dólares
   distanceFromHomeKm: number | null;
+  /** null = corrida para agora. */
+  scheduledAt?: string | null;
   createdAt: string;
   acceptedAt: string | null;
 }
@@ -25,6 +31,8 @@ export interface CreateRideInput {
   pickupAddress: string;
   destinationAddress: string;
   mode: string;
+  /** ISO 8601. null = corrida para agora. */
+  scheduledAt?: string | null;
 }
 
 export interface CreateRideResult {
@@ -52,35 +60,11 @@ export class RidesService {
     return res.rides;
   }
 
-  /** Corridas aguardando motorista perto da casa do motorista (até 100 km). */
-  // async available(): Promise<Ride[]> {
-  //   const res = await authRequest<{ rides: Ride[] }>('/rides/available', 'GET');
-  //   return res.rides;
-  // }
-
+  /** Corridas aguardando motorista perto da casa do motorista. */
   async available(): Promise<Ride[]> {
-  console.log('Chamando endpoint /rides/available');
-
-  try {
-    const res = await authRequest<{ rides: Ride[] }>(
-      '/rides/available',
-      'GET'
-    );
-
-    console.log('RESPOSTA /rides/available:', res);
-
+    const res = await authRequest<{ rides: Ride[] }>('/rides/available', 'GET');
     return res.rides;
-
-  } catch (error: any) {
-
-    console.error('ERRO /rides/available:', error);
-    console.error('MESSAGE:', error?.message);
-    console.error('STATUS:', error?.status);
-    console.error('ERROR:', error?.error);
-
-    throw error;
   }
-}
 
   async accept(rideId: number): Promise<void> {
     await authRequest(`/rides/${rideId}/accept`, 'POST');

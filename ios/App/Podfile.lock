@@ -3,6 +3,8 @@ PODS:
     - CapacitorCordova
   - CapacitorApp (8.1.2):
     - Capacitor
+  - CapacitorAppLauncher (8.0.2):
+    - Capacitor
   - CapacitorCordova (8.6.3)
   - CapacitorFirebaseMessaging (8.7.0):
     - Capacitor
@@ -76,6 +78,7 @@ PODS:
 DEPENDENCIES:
   - "Capacitor (from `../../node_modules/@capacitor/ios`)"
   - "CapacitorApp (from `../../node_modules/@capacitor/app`)"
+  - "CapacitorAppLauncher (from `../../node_modules/@capacitor/app-launcher`)"
   - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
   - "CapacitorFirebaseMessaging (from `../../node_modules/@capacitor-firebase/messaging`)"
   - "CapacitorGeolocation (from `../../node_modules/@capacitor/geolocation`)"
@@ -101,6 +104,8 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/ios"
   CapacitorApp:
     :path: "../../node_modules/@capacitor/app"
+  CapacitorAppLauncher:
+    :path: "../../node_modules/@capacitor/app-launcher"
   CapacitorCordova:
     :path: "../../node_modules/@capacitor/ios"
   CapacitorFirebaseMessaging:
@@ -119,6 +124,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   Capacitor: 25815a259c80262559f9948d4e0f9513e242cea2
   CapacitorApp: 7b7e43debe505bc61beedb83796aa1368c86078b
+  CapacitorAppLauncher: b2b11b9e76c7645d65edb91bd3054acb8d8553c3
   CapacitorCordova: f626648e769cb79faff38be441cc1b658665985a
   CapacitorFirebaseMessaging: d8fce5593674e629415eae8781eb40648ee5d3c6
   CapacitorGeolocation: 592e52d1758a3bf03206d695b5febe6fec291405
@@ -136,6 +142,6 @@ SPEC CHECKSUMS:
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
 
-PODFILE CHECKSUM: 0c6f65698fdbc808a2be3bbbaefc5aa0b2ffa026
+PODFILE CHECKSUM: b2d9ea6c8782c411501f4edcbb5b4e385886d55d
 
 COCOAPODS: 1.16.2

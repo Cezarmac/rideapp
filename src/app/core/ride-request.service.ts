@@ -9,6 +9,8 @@ export interface RideDetails {
   mode: string;
   distanceMiles: number;
   estimateValue: number;
+  /** ISO 8601. null = corrida para agora. */
+  scheduledAt: string | null;
 }
 
 /**

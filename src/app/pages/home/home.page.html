@@ -6,30 +6,45 @@
 </ion-header>
 
 <ion-content class="home-content" [fullscreen]="true">
-  <div class="search-row">
-    <div class="search-box">
-      <input
-        type="text"
-        placeholder="Search location"
-        [(ngModel)]="searchLocation"
-        name="searchLocation"
-      />
-      <ion-icon
-        *ngIf="searchLocation"
-        name="close-outline"
-        class="clear-icon"
-        (click)="clearSearch()"
-      ></ion-icon>
+  <div class="search-area">
+    <div class="search-row">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search pickup location"
+          autocomplete="off"
+          [(ngModel)]="searchLocation"
+          name="searchLocation"
+          (ngModelChange)="onSearchChange()"
+          (keyup.enter)="search()"
+        />
+        <ion-icon
+          *ngIf="searchLocation"
+          name="close-outline"
+          class="clear-icon"
+          (click)="clearSearch()"
+        ></ion-icon>
+      </div>
+      <button class="search-btn" type="button" aria-label="Search" [disabled]="searching" (click)="search()">
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
     </div>
-    <button class="search-btn" type="button" aria-label="Search">
-      <ion-icon name="search-outline"></ion-icon>
-    </button>
+
+    <app-place-suggestions
+      class="home-suggestions"
+      [query]="searchLocation"
+      [resolved]="searchResolved"
+      [bias]="gpsCoords"
+      (selected)="onSearchSelected($event)"
+    ></app-place-suggestions>
+
+    <p class="search-error" *ngIf="searchError">{{ searchError }}</p>
   </div>
 
   <div class="map-container">
     <div #mapContainer class="map-host"></div>
 
-    <button class="locate-btn" type="button" aria-label="Center on my location" (click)="locateUser()">
+    <button class="locate-btn" type="button" aria-label="Use my current location" (click)="locateUser()">
       <ion-icon name="locate-outline"></ion-icon>
     </button>
 
@@ -53,7 +68,7 @@
       <span class="action-emoji" aria-hidden="true">🧑‍🦽</span>
     </button>
 
-     <button
+    <button
       class="action-card"
       type="button"
       [class.locked]="!isDriver"
